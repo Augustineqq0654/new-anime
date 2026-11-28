@@ -124,7 +124,7 @@ code {
 .masthead__inner {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 12px 22px 10px;
+  padding: 12px clamp(24px, 4vw, 56px) 10px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -246,6 +246,9 @@ code {
 }
 
 .weekday-nav__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 56px);
   display: flex;
   overflow-x: auto;
   scrollbar-width: none;
@@ -255,7 +258,7 @@ code {
 .weekday-tab {
   flex: 1 1 0;
   min-width: 0;
-  padding: 7px clamp(10px, 2.2vw, 38px) 8px;
+  padding: 7px clamp(10px, 1.2vw, 16px) 8px;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -330,7 +333,7 @@ code {
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 22px 20px 44px;
+  padding: 22px clamp(24px, 4vw, 56px) 44px;
 }
 
 /* ---------- 当日标题 ---------- */
@@ -348,24 +351,24 @@ code {
 .day__head {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
-  padding-bottom: 9px;
+  gap: clamp(12px, 1.2vw, 18px);
+  padding-bottom: 10px;
   margin-bottom: 18px;
   border-bottom: 2px solid var(--ink);
 }
 
 .day__ghost {
-  margin: 0 0 -6px;
+  margin: 0 0 3px;
   font-family: var(--serif);
-  font-size: clamp(32px, 4.4vw, 46px);
-  line-height: .82;
-  letter-spacing: .02em;
+  font-size: clamp(48px, 5.4vw, 72px);
+  line-height: .78;
+  letter-spacing: .01em;
   color: var(--line);
   user-select: none;
   flex: none;
 }
 
-.day__titles { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.day__titles { display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1; }
 
 .day__count {
   display: flex;
@@ -377,7 +380,7 @@ code {
 
 .day__count-num {
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
@@ -385,7 +388,7 @@ code {
 }
 
 .day__count-label {
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: .07em;
   color: var(--ink-3);
 }
@@ -396,28 +399,30 @@ code {
   align-items: center;
   gap: 10px;
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(17px, 2vw, 21px);
-  letter-spacing: .08em;
-  line-height: 1.2;
+  font-weight: 700;
+  font-size: clamp(20px, 2.1vw, 26px);
+  letter-spacing: .06em;
+  line-height: 1.1;
 }
 
 .day__today {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .18em;
-  color: var(--red);
-  border: 1px solid var(--red);
-  border-radius: var(--radius);
-  padding: 2px 6px;
-  transform: translateY(-2px);
+  font-family: var(--sans);
+  font-size: clamp(9.5px, .85vw, 10.5px);
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: #f8f3e5;
+  background: var(--red);
+  border: 0;
+  border-radius: 1px;
+  padding: 2px 7px;
+  line-height: 1.5;
 }
 
 .day__sub {
   margin: 0;
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: .16em;
+  font-size: clamp(9.5px, .85vw, 11px);
+  letter-spacing: .09em;
   color: var(--ink-3);
   text-transform: uppercase;
 }
@@ -900,6 +905,9 @@ code {
   .masthead__actions { width: 100%; justify-content: flex-start; gap: 5px; }
   .btn__text { display: none; }
   .btn { padding: 8px 9px; }
+  .weekday-nav__inner { padding: 0 18px; }
+  .weekday-tab:first-child { padding-left: 0; }
+  .weekday-tab:last-child { padding-right: 0; }
   .weekday-tab { padding: 8px 10px 9px; gap: 4px; }
   .weekday-tab__cn { font-size: 15px; }
   .weekday-tab__en { font-size: 9px; letter-spacing: .14em; }
@@ -920,8 +928,8 @@ code {
   .weekday-tab__cn { font-size: 14px; letter-spacing: .02em; justify-content: center; }
   .weekday-tab__today { display: none; }
   .day__ghost { display: none; }
-  .day__title { font-size: 22px; }
-  .day__count-num { font-size: 21px; }
+  .day__title { font-size: 20px; }
+  .day__count-num { font-size: 18px; }
   .card__body { padding: 8px 10px 10px; }
   .row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 9px; }
   .row__thumb { width: 32px; height: 43px; }
@@ -936,6 +944,12 @@ code {
   .masthead__title { font-size: 24px; }
   .btn { padding: 7px; }
   .btn .icon { width: 16px; height: 16px; }
+}
+
+/* 让星期带首尾文字与页面内容区左右对齐 */
+@media (min-width: 721px) {
+  .weekday-tab:first-child { padding-left: 0; }
+  .weekday-tab:last-child { padding-right: 0; }
 }
 
 /* ---------- 动效偏好 ---------- */
