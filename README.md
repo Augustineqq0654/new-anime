@@ -2,7 +2,7 @@
 
 一个纯前端的每周新番一览页面。数据实时来自 [Bangumi 番组计划](https://bgm.tv) 官方 API，自动过滤国漫，按周一至周日展示本周更新的日漫，支持隐藏/删除/改集数/自定义链接，并可通过共享配置文件在所有访客之间同步这些改动。
 
-- **技术栈**：原生 HTML + JavaScript + Tailwind CSS（CDN），零构建、零后端、零 npm 依赖
+- **技术栈**：原生 HTML + JavaScript + 手写 CSS（无框架、无 CDN），零构建、零后端、零 npm 依赖
 - **数据来源**：[Bangumi Calendar API](https://api.bgm.tv/calendar)（含中文名、评分、开播信息）
 - **部署方式**：任意静态托管（当前使用 GitHub Pages，推送仓库即完成部署）
 
@@ -199,7 +199,7 @@ new_anime/
 
 - 所有个人设置仅存于浏览器 localStorage，不上传任何服务器
 - 共享配置 `excluded.json` 随仓库公开，**仅包含 Bangumi 数字 ID 与链接**，不含任何个人信息
-- 页面无统计脚本、无 Cookie；唯一外部请求为 Bangumi API、Tailwind CDN 与 Bangumi 图床
+- 页面无统计脚本、无 Cookie；唯一外部请求为 Bangumi API 与本地图床回退（封面）
 
 ## 常见问题
 

@@ -2,148 +2,148 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>日漫新番追踪</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3eee1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b03a2e'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' fill='none' stroke='%23f3eee1' stroke-opacity='.65' stroke-width='2'/%3E%3C/svg%3E">
+  <title>日漫新番追踪 · 深夜番组表</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-zinc-950 min-h-screen text-zinc-100">
+<body>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-zinc-900/80 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-xl">
-          🎬
+  <!-- 图标：内联 SVG 雪碧图，全站复用 -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.6 5.9A10.8 10.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.1 3.9"/><path d="M6.2 7.8A17.4 17.4 0 0 0 2.5 12S6 18.5 12 18.5a10.9 10.9 0 0 0 4.2-.8"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/><path d="M10.2 10.5v5.6M13.8 10.5v5.6"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 1 0-5.6l2.4-2.4a4 4 0 0 1 5.6 5.6L16.4 13"/><path d="M14 10a4 4 0 0 1 0 5.6l-2.4 2.4a4 4 0 0 1-5.6-5.6L7.6 11"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4.5"/><path d="M7.5 9L12 4.5 16.5 9"/><path d="M4.5 15v3.5a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V15"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V10h-5.4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="icon-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5V10H10"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.2"/><path d="M15.5 8.5V5.6a1.1 1.1 0 0 0-1.1-1.1H5.6a1.1 1.1 0 0 0-1.1 1.1v8.8a1.1 1.1 0 0 0 1.1 1.1h2.9"/></symbol>
+  </svg>
+
+  <div class="topbar">
+    <header class="masthead">
+      <div class="masthead__inner">
+        <div class="masthead__brand">
+          <span class="seal" aria-hidden="true">番</span>
+          <div class="masthead__titles">
+            <h1 class="masthead__title">日漫新番追踪</h1>
+            <p class="masthead__meta mono">WEEKLY ANIME SCHEDULE</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-lg font-bold text-zinc-50">
-            日漫新番追踪
-          </h1>
-          <p class="text-xs text-zinc-400 hidden sm:block">本周更新一览</p>
+
+        <div class="masthead__actions">
+          <button id="manage-btn" class="btn btn--ghost" type="button" aria-label="管理番剧">
+            <svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg>
+            <span class="btn__text">管理</span>
+          </button>
+          <button id="trash-btn" class="btn btn--ghost" type="button" aria-label="回收站">
+            <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>
+            <span class="btn__text">回收站</span>
+          </button>
+          <button id="publish-btn" class="btn btn--ghost" type="button" aria-label="发布配置" title="导出配置，粘贴到 excluded.json 并推送以同步给所有人">
+            <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>
+            <span class="btn__text">发布配置</span>
+          </button>
+          <button id="refresh-btn" class="btn btn--primary" type="button" aria-label="刷新数据">
+            <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+            <span class="btn__text">刷新</span>
+          </button>
         </div>
       </div>
+    </header>
 
-      <div class="flex items-center gap-2">
-        <button
-          id="manage-btn"
-          aria-label="管理"
-          title="管理"
-          class="px-2.5 sm:px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition-all duration-200 active:scale-95"
-        >
-          👁<span class="hidden sm:inline"> 管理</span>
-        </button>
-        <button
-          id="trash-btn"
-          aria-label="回收站"
-          title="回收站"
-          class="px-2.5 sm:px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition-all duration-200 active:scale-95"
-        >
-          🗑<span class="hidden sm:inline"> 回收站</span>
-        </button>
-        <button
-          id="publish-btn"
-          aria-label="发布配置"
-          class="px-2.5 sm:px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition-all duration-200 active:scale-95"
-          title="导出配置，粘贴到 excluded.json 并推送以同步给所有人"
-        >
-          📤<span class="hidden sm:inline"> 发布配置</span>
-        </button>
-        <button
-          id="refresh-btn"
-          aria-label="刷新"
-          title="刷新"
-          class="px-2.5 sm:px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-medium transition-all duration-200 active:scale-95"
-        >
-          🔄<span class="hidden sm:inline"> 刷新</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 周一至周日 固定标签栏 -->
-    <nav id="weekday-nav" class="border-t border-white/5 bg-zinc-900/60">
-      <div class="max-w-7xl mx-auto px-2 flex gap-1 overflow-x-auto scrollbar-hide"></div>
+    <nav id="weekday-nav" class="weekday-nav" aria-label="按星期筛选">
+      <div class="weekday-nav__inner"></div>
     </nav>
-  </header>
-
-  <!-- Loading -->
-  <div id="loading" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center bg-zinc-900/80 backdrop-blur-sm">
-    <div class="w-16 h-16 rounded-full border-4 border-white/20 border-t-amber-500 animate-spin"></div>
-    <p class="mt-4 text-zinc-300">正在加载新番数据...</p>
   </div>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <!-- 所有设备统一：只显示选中的那天 -->
+  <main class="main">
     <div id="day-container"></div>
 
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-20">
-      <div class="text-6xl mb-4">🍥</div>
-      <h3 class="text-xl font-semibold text-zinc-300 mb-2">暂无数据</h3>
-      <p class="text-zinc-500">点击上方刷新按钮重新加载</p>
-    </div>
+    <section id="empty-state" class="state is-hidden" aria-live="polite">
+      <p class="state__glyph" aria-hidden="true">番</p>
+      <p class="state__title">暂无数据</p>
+      <p class="state__desc">点击右上角「刷新」重新读取番组表。</p>
+    </section>
 
-    <!-- Error State -->
-    <div id="error-state" class="hidden text-center py-20">
-      <div class="text-6xl mb-4">😵</div>
-      <h3 class="text-xl font-semibold text-red-400 mb-2">加载失败</h3>
-      <p id="error-msg" class="text-zinc-500 mb-4">请稍后重试</p>
-    </div>
+    <section id="error-state" class="state state--error is-hidden" aria-live="polite">
+      <p class="state__glyph" aria-hidden="true">!</p>
+      <p class="state__title">加载失败</p>
+      <p id="error-msg" class="state__desc">请稍后重试</p>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="text-center py-6 text-zinc-500 text-sm">
-    <p>数据来源：<a href="https://bgm.tv" target="_blank" class="text-amber-400 hover:text-amber-300 transition">Bangumi 番组计划</a></p>
-    <p class="mt-1">用 ❤️ 为动漫爱好者打造</p>
-    <p id="data-date" class="mt-1 text-[11px] text-zinc-600 hidden"></p>
+  <footer class="colophon">
+    <div class="colophon__inner">
+      <p class="colophon__source">数据来源：<a href="https://bgm.tv" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a></p>
+      <p class="colophon__note">每周更新一览 · 隐藏与集数改动仅存于本机浏览器</p>
+      <p class="colophon__line mono">WEEKLY ANIME SCHEDULE</p>
+      <p id="data-date" class="colophon__date mono is-hidden"></p>
+    </div>
   </footer>
 
-  <!-- 管理弹窗 -->
-  <div id="manage-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-zinc-800 rounded-2xl border border-white/10 w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
-        <h2 class="font-bold text-lg">番剧管理</h2>
-        <button id="manage-close" class="text-zinc-400 hover:text-white text-2xl leading-none">×</button>
-      </div>
-      <div id="manage-list" class="overflow-y-auto p-5 space-y-2 flex-1"></div>
+  <!-- 读取中 -->
+  <div id="loading" class="loading is-hidden" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p class="loading__note">正在读取番组表</p>
+    <p class="loading__text mono">READING SCHEDULE</p>
+  </div>
+
+  <!-- 管理 -->
+  <div id="manage-modal" class="overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="manage-title">
+    <div class="sheet">
+      <header class="sheet__head">
+        <div>
+          <h2 id="manage-title" class="sheet__title">番剧管理 <span class="sheet__en">Manage</span></h2>
+        </div>
+        <button id="manage-close" class="icon-btn" type="button" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+      <div id="manage-list" class="sheet__body"></div>
     </div>
   </div>
 
-  <!-- 回收站弹窗 -->
-  <div id="trash-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-zinc-800 rounded-2xl border border-white/10 w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
-        <h2 class="font-bold text-lg">🗑 回收站</h2>
-        <button id="trash-close" class="text-zinc-400 hover:text-white text-2xl leading-none">×</button>
-      </div>
-      <div id="trash-list" class="overflow-y-auto p-5 space-y-2 flex-1"></div>
+  <!-- 回收站 -->
+  <div id="trash-modal" class="overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="trash-title">
+    <div class="sheet">
+      <header class="sheet__head">
+        <div>
+          <h2 id="trash-title" class="sheet__title">回收站 <span class="sheet__en">Trash</span></h2>
+        </div>
+        <button id="trash-close" class="icon-btn" type="button" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+      <div id="trash-list" class="sheet__body"></div>
     </div>
   </div>
 
-  <!-- 发布配置弹窗 -->
-  <div id="publish-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-zinc-800 rounded-2xl border border-white/10 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
-        <h2 class="font-bold text-lg">📤 发布配置</h2>
-        <button id="publish-close" class="text-zinc-400 hover:text-white text-2xl leading-none">×</button>
-      </div>
-      <div class="p-5 space-y-3 flex-1 flex flex-col">
-        <p class="text-xs text-zinc-400">
-          当前合并了本机改动与共享配置。将下面的 JSON 复制，覆盖仓库里的
-          <code class="bg-zinc-900/60 px-1 rounded">excluded.json</code>，再 <code class="bg-zinc-900/60 px-1 rounded">git commit & push</code> 即可让所有人看到这些更改。
+  <!-- 发布配置 -->
+  <div id="publish-modal" class="overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="sheet sheet--wide">
+      <header class="sheet__head">
+        <div>
+          <h2 id="publish-title" class="sheet__title">发布配置 <span class="sheet__en">Publish</span></h2>
+        </div>
+        <button id="publish-close" class="icon-btn" type="button" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+      <div class="sheet__body sheet__body--publish">
+        <p class="sheet__note">
+          当前合并了本机改动与共享配置。复制下面的 JSON，覆盖仓库里的
+          <code>excluded.json</code>，再 <code>git commit &amp; push</code> 即可让所有人看到这些更改。
         </p>
-        <textarea
-          id="publish-text"
-          spellcheck="false"
-          class="w-full flex-1 min-h-[300px] font-mono text-xs bg-zinc-900/60 border border-white/10 rounded-lg p-3 text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 resize-none"
-        ></textarea>
-        <div class="flex items-center justify-end gap-2">
-          <button
-            id="publish-copy"
-            class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-medium transition-all active:scale-95"
-          >
-            📋 复制到剪贴板
+        <textarea id="publish-text" class="publish-text mono" spellcheck="false"></textarea>
+        <div class="sheet__foot">
+          <button id="publish-copy" class="btn btn--primary" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>
+            <span class="btn__text">复制到剪贴板</span>
           </button>
         </div>
       </div>
